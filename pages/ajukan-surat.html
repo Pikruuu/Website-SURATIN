@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajukan Surat — SURATIN</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+      <link rel="stylesheet" href="../assets/css/ajukan-surat.css" />
+</head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="breadcrumb">SURATIN / Ajukan Surat</div>
+        <h1>Ajukan Surat</h1>
+        <p>Isi formulir pengajuan dan unggah berkas pendukung.</p>
+      </div>
+      <div class="top-actions">
+        </button>
+        <div class="user-profile">
+          <span class="avatar">BS</span>
+          <div><b>Budi Santoso</b><small>Warga</small></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="top-action-row">
+        <a href="dashboard-warga.html" class="back-button">Dashboard</a>
+        <a href="lacak-surat.html" class="back-button" style="margin-left:8px;">Lacak Surat</a>
+      </div>
+
+      <div class="content-grid">
+        <section class="form-card">
+          <div class="form-heading">
+            <div>
+              <h2>
+                <span class="heading-symbol">＋</span> Formulir Pengajuan Surat
+              </h2>
+              <p>
+                Lengkapi data dan unggah berkas pendukung. Tanda
+                <em>*</em> wajib diisi.
+              </p>
+            </div>
+            <span class="secure-label">Data aman</span>
+          </div>
+
+          <form id="submissionForm">
+            <div class="form-group full-width">
+              <label for="jenisSurat">Jenis Surat <em>*</em></label>
+              <select id="jenisSurat" required>
+                <option value="">— Pilih jenis surat —</option>
+                <option value="1">Surat Pengajuan KTP</option>
+                <option value="2">Surat Pembaharuan KTP</option>
+                <option value="3">Surat Pengajuan KK</option>
+                <option value="4">Surat Pembaharuan KK</option>
+                <option value="5">Surat Pengajuan Akta</option>
+              </select>
+            </div>
+
+            <h3 class="section-heading">DATA PEMOHON</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nama">Nama Lengkap</label
+                ><input id="nama" type="text" value="Budi Santoso" required />
+              </div>
+              <div class="form-group">
+                <label for="nik">NIK</label>
+                <input
+                  id="nik"
+                  type="text"
+                  value="3201010101010001"
+                  maxlength="16"
+                  required
+                />
+              </div>
+              <div class="form-group full-width">
+                <label for="alamat">Alamat Domisili <em>*</em></label>
+                <textarea id="alamat" rows="3" required>Jl. Melati No. 12, RT 03/RW 05</textarea>
+              </div>
+              <div class="form-group">
+                <label for="telepon">No. Handphone <em>*</em></label>
+                <input
+                  id="telepon"
+                  type="tel"
+                  value="0812 3456 7890"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" value="budi.santoso@mail.com" />
+              </div>
+            </div>
+
+            <h3 class="section-heading upload-heading">BERKAS PENDUKUNG</h3>
+            <label class="upload-area" for="berkas">
+              <span class="upload-symbol">+</span>
+              <b id="uploadText">Klik atau seret berkas ke sini</b>
+              <small>PDF, JPG, atau PNG · maks. 5 MB per file</small>
+              <input
+                type="file"
+                id="berkas"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required
+              />
+            </label>
+
+            <label class="agreement">
+              <input type="checkbox" required /><span
+                >Saya menyatakan seluruh data dan dokumen yang saya lampirkan
+                adalah benar dan dapat dipertanggungjawabkan.</span>
+                </label>
+            <div class="form-actions">
+              <a href="dashboard-warga.html" class="button button-light">Batal</a>
+              <button type="reset" class="button button-outline">
+                ↻ &nbsp; Reset
+              </button>
+              <button type="submit" class="button button-primary">Kirim Pengajuan</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="sidebar">
+          <section class="info-card">
+            <span class="info-icon">ⓘ</span>
+            <h3>Persyaratan Surat</h3>
+            <p id="requirementText">
+              Pilih jenis surat terlebih dahulu. Detail persyaratan dan dokumen
+              pendukung akan tampil di sini.
+            </p>
+          </section>
+
+          <section class="flow-card">
+            <h2>Alur Pengajuan</h2>
+            <ol class="timeline">
+              <li>
+                <span class="step-icon">~</span>
+                <div>
+                  <b>1. Isi formulir</b>
+                  <small>Lengkapi data &amp; unggah berkas</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-icon">~</span>
+                <div>
+                  <b>2. Verifikasi petugas</b>
+                  <small>Berkas diperiksa kelengkapannya</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-icon">~</span>
+                <div>
+                  <b>3. Persetujuan Kades</b>
+                  <small>Pengesahan &amp; tanda tangan digital</small>
+                </div>
+              </li>
+              <li>
+                <span class="step-icon">~</span>
+                <div>
+                  <b>4. Surat selesai</b><small>Unduh dokumen final</small>
+                </div>
+              </li>
+            </ol>
+            <div class="warning">
+              <span>!</span>
+              <p>
+                Pastikan berkas terbaca jelas. Berkas buram dapat menyebabkan
+                penolakan.
+              </p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <span>SURATIN · Kelurahan Sukamaju</span>
+    </footer>
+
+    <script>
+
+      const jenisSurat = document.getElementById("jenisSurat");
+      const requirementText = document.getElementById("requirementText");
+
+      const defaultRequirement =
+        "Pilih jenis surat terlebih dahulu. Detail persyaratan dan dokumen pendukung akan tampil di sini.";
+
+      const requirements = {
+        1: `Persyaratan Pengajuan KTP:
+    - Fotokopi Kartu Keluarga (KK).
+    - Fotokopi akta kelahiran atau ijazah (jika diperlukan).
+    - Surat pengantar RT/RW jika dipersyaratkan.
+    - Dokumen pendukung identitas lainnya.`,
+
+        2: `Persyaratan Pembaharuan KTP:
+    - Fotokopi Kartu Keluarga (KK).
+    - KTP lama jika masih tersedia.
+    - Surat keterangan kehilangan dari kepolisian jika KTP hilang.
+    - Dokumen pendukung perubahan data jika ada perubahan identitas.`,
+
+        3: `Persyaratan Pengajuan KK:
+    - Fotokopi KTP kepala keluarga dan anggota keluarga.
+    - Buku nikah atau akta perkawinan jika sudah menikah.
+    - Akta kelahiran anggota keluarga.
+    - Surat pengantar RT/RW jika dipersyaratkan.`,
+
+        4: `Persyaratan Pembaharuan KK:
+    - Fotokopi KK lama.
+    - Fotokopi KTP kepala keluarga.
+    - Dokumen pendukung perubahan data, seperti akta kelahiran, akta perkawinan, atau surat keterangan lainnya sesuai perubahan.`,
+
+        5: `Persyaratan Pengajuan Akta Kelahiran:
+    - Surat keterangan kelahiran dari rumah sakit, bidan, atau fasilitas kesehatan.
+    - Fotokopi Kartu Keluarga (KK).
+    - Fotokopi KTP orang tua.
+    - Buku nikah atau akta perkawinan orang tua jika tersedia.
+    - Dokumen pendukung lainnya sesuai ketentuan Dukcapil.`,
+      };
+
+      jenisSurat.addEventListener("change", function () {
+        const selectedIndex = jenisSurat.selectedIndex;
+
+        requirementText.textContent =
+          requirements[selectedIndex] || defaultRequirement;
+      });
+
+      const fileInput = document.getElementById("berkas");
+      const uploadText = document.getElementById("uploadText");
+
+      const maxFileSize = 5 * 1024 * 1024;
+      const allowedExtensions = ["pdf", "jpg", "jpeg", "png"];
+
+      fileInput.addEventListener("change", function () {
+        const file = fileInput.files[0];
+
+        if (!file) {
+          uploadText.textContent = "Klik atau seret berkas ke sini";
+          return;
+        }
+
+        const extension = file.name.split(".").pop().toLowerCase();
+
+        if (!allowedExtensions.includes(extension)) {
+          alert("Format berkas harus PDF, JPG, JPEG, atau PNG.");
+
+          fileInput.value = "";
+          uploadText.textContent = "Klik atau seret berkas ke sini";
+          return;
+        }
+
+        if (file.size > maxFileSize) {
+          alert("Ukuran file maksimal 5 MB.");
+
+          fileInput.value = "";
+          uploadText.textContent = "Klik atau seret berkas ke sini";
+          return;
+        }
+
+        uploadText.textContent = file.name;
+      });
+
+      const nikInput = document.getElementById("nik");
+
+      nikInput.addEventListener("input", function () {
+        nikInput.value = nikInput.value.replace(/\D/g, "");
+
+        nikInput.value = nikInput.value.slice(0, 16);
+      });
+
+      nikInput.addEventListener("blur", function () {
+        if (nikInput.value.length !== 16) {
+          nikInput.setCustomValidity("NIK harus terdiri dari 16 digit.");
+        } else {
+          nikInput.setCustomValidity("");
+        }
+      });
+
+      const submissionForm = document.getElementById("submissionForm");
+
+      submissionForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!submissionForm.checkValidity()) {
+          submissionForm.reportValidity();
+          return;
+        }
+
+        const selectedService =
+          jenisSurat.options[jenisSurat.selectedIndex].text;
+
+        const applicantName = document.getElementById("nama").value;
+
+        const confirmation = confirm(
+          "Apakah Anda yakin ingin mengirim pengajuan?\n\n" +
+            "Nama: " +
+            applicantName +
+            "\n" +
+            "Jenis layanan: " +
+            selectedService,
+        );
+
+        if (!confirmation) {
+          return;
+        }
+
+        alert(
+          "Pengajuan berhasil divalidasi!\n\n" +
+            "Nama: " +
+            applicantName +
+            "\n" +
+            "Layanan: " +
+            selectedService +
+            "\n\nIni masih merupakan simulasi. Hubungkan backend untuk menyimpan data pengajuan.",
+        );
+      });
+
+      submissionForm.addEventListener("reset", function () {
+        setTimeout(function () {
+          requirementText.textContent = defaultRequirement;
+          uploadText.textContent = "Klik atau seret berkas ke sini";
+          nikInput.setCustomValidity("");
+        }, 0);
+      });
+    </script>
+  </body>
+</html>
