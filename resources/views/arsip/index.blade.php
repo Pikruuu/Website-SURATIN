@@ -15,8 +15,9 @@
 
   <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/css/arsip-surat.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}" />
 </head>
-<body class="page-arsip">
+<body class="page-arsip has-sr-sidebar">
 
   @include('components.sidebar-admin', ['active' => 'arsip', 'menungguCount' => $menungguCount])
 

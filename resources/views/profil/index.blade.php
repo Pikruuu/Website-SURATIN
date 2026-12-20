@@ -8,50 +8,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/dashboard-warga.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}">
 </head>
-<body>
+<body class="has-sr-sidebar">
+@include('components.sidebar', ['active' => 'profil'])
 <div class="dashboard-wrapper">
-    <aside class="sidebar">
-        <div>
-            <div class="p-3 border-bottom">
-                <div class="brand-box">
-                    <div>
-                        <p class="brand-title">SURATIN</p>
-                        <span class="brand-subtitle">SISTEM URUSAN ADMINISTRASI TERINTEGRASI</span>
-                    </div>
-                </div>
-            </div>
-            <div class="sidebar-nav">
-                <div class="sidebar-section-label">NAVIGASI</div>
-                <a href="{{ $user->dashboardRoute() }}" class="nav-item-link">
-                    <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
-                </a>
-                <a href="{{ route('profil.index') }}" class="nav-item-link active">
-                    <i class="bi bi-person"></i> Profil Saya
-                </a>
-            </div>
-        </div>
-        <div class="sidebar-footer">
-            <div class="d-flex align-items-center gap-2 mb-2 px-1" style="font-size: 0.72rem; color: var(--text-muted);">
-                <span class="d-inline-block rounded-circle" style="width: 7px; height: 7px; background: var(--primary);"></span>
-                {{ $user->role_label }} · {{ config('suratin.kelurahan') }}
-            </div>
-            <div class="user-mini-card">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="avatar-circle">{{ $user->initials }}</div>
-                    <div style="line-height: 1.2;">
-                        <div class="fw-bold" style="font-size: 0.78rem;">{{ $user->name }}</div>
-                        <div class="text-muted" style="font-size: 0.65rem;">NIK {{ $user->nik ?? '-' }}</div>
-                    </div>
-                </div>
-                <form method="POST" action="{{ route('logout') }}" class="m-0">
-                    @csrf
-                    <button type="submit" class="btn btn-link p-0 text-muted" title="Keluar"><i class="bi bi-box-arrow-right"></i></button>
-                </form>
-            </div>
-        </div>
-    </aside>
-
     <div class="main-panel">
         <header class="topbar">
             <div>

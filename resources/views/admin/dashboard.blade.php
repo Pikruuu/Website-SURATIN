@@ -14,8 +14,9 @@
 
   <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/css/dashboard-admin.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}" />
 </head>
-<body>
+<body class="has-sr-sidebar">
 
   @include('components.sidebar-admin', ['active' => 'dashboard', 'menungguCount' => $menungguCount])
 

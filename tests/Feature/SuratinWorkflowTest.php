@@ -63,32 +63,48 @@ class SuratinWorkflowTest extends TestCase
 
     public function test_demo_login_and_role_access_control(): void
     {
+        $demoRedirects = [
+            '3201010101010001' => route('warga.dashboard'),
+            '3201010101010002' => route('petugas.dashboard'),
+            '3201010101010003' => route('kades.approval'),
+            '3201010101010004' => route('admin.dashboard'),
+        ];
+
+        foreach ($demoRedirects as $nik => $expectedRedirect) {
+            $this->post(route('login.demo'), ['nik' => (string) $nik])
+                ->assertRedirect($expectedRedirect);
+            $this->post(route('logout'))->assertRedirect('/');
+        }
+
+        $this->post(route('login.demo'), ['nik' => '3201010101019999'])
+            ->assertForbidden();
+
         $warga = User::where('nik', '3201010101010001')->firstOrFail();
         $kades = User::where('nik', '3201010101010003')->firstOrFail();
         $admin = User::where('nik', '3201010101010004')->firstOrFail();
 
-        $this->actingAs($warga)->get(route('warga.dashboard'))->assertOk();
-        $this->actingAs($warga)->get(route('warga.ajukan'))->assertOk();
-        $this->actingAs($warga)->get(route('warga.lacak'))->assertOk();
-        $this->actingAs($warga)->get(route('profil.index'))->assertOk();
+        $this->actingAs($warga)->get(route('warga.dashboard'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
+        $this->actingAs($warga)->get(route('warga.ajukan'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
+        $this->actingAs($warga)->get(route('warga.lacak'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
+        $this->actingAs($warga)->get(route('profil.index'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
         $this->actingAs($warga)->get(route('admin.dashboard'))->assertRedirect(route('warga.dashboard'));
         $this->actingAs($warga)->get(route('petugas.dashboard'))->assertRedirect(route('warga.dashboard'));
 
         // Kepala Desa can view dashboard petugas, approval, arsip, laporan, and admin overview
-        $this->actingAs($kades)->get(route('kades.approval'))->assertOk();
-        $this->actingAs($kades)->get(route('petugas.dashboard'))->assertOk();
-        $this->actingAs($kades)->get(route('arsip.index'))->assertOk();
-        $this->actingAs($kades)->get(route('admin.dashboard'))->assertOk();
-        $this->actingAs($kades)->get(route('admin.laporan'))->assertOk();
+        $this->actingAs($kades)->get(route('kades.approval'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($kades)->get(route('petugas.dashboard'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($kades)->get(route('arsip.index'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($kades)->get(route('admin.dashboard'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($kades)->get(route('admin.laporan'))->assertOk()->assertSee('id="srSidebar"', false);
 
         // Admin can access all pages
-        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
-        $this->actingAs($admin)->get(route('admin.pengguna'))->assertOk();
-        $this->actingAs($admin)->get(route('admin.laporan'))->assertOk();
-        $this->actingAs($admin)->get(route('arsip.index'))->assertOk();
-        $this->actingAs($admin)->get(route('petugas.dashboard'))->assertOk();
-        $this->actingAs($admin)->get(route('kades.approval'))->assertOk();
-        $this->actingAs($admin)->get(route('warga.dashboard'))->assertOk();
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($admin)->get(route('admin.pengguna'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($admin)->get(route('admin.laporan'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($admin)->get(route('arsip.index'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($admin)->get(route('petugas.dashboard'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($admin)->get(route('kades.approval'))->assertOk()->assertSee('id="srSidebar"', false);
+        $this->actingAs($admin)->get(route('warga.dashboard'))->assertOk()->assertSee('id="srSidebar"', false);
     }
 
     public function test_full_letter_lifecycle_from_submission_to_archive(): void

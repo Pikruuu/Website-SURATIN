@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/tinjau-approval.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}">
 </head>
-<body>
+<body class="has-sr-sidebar">
   @include('components.sidebar-kades', ['active' => 'approval', 'waitingCount' => $waitingCount])
 
   <main class="app">

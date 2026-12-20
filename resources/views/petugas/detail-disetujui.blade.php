@@ -9,8 +9,9 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
         <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}">
         <link rel="stylesheet" href="{{ asset('assets/css/verifikasi-detail-disetujui.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}">
     </head>
-    <body>
+    <body class="has-sr-sidebar">
         <input type="checkbox" id="menuToggle" class="menu-toggle" hidden>
         @include('components.sidebar-petugas', ['active' => 'verifikasi'])
         <div class="app-main">

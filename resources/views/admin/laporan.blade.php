@@ -15,8 +15,9 @@
   <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/css/dashboard-admin.css') }}" />
   <link rel="stylesheet" href="{{ asset('assets/css/management.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}" />
 </head>
-<body class="page-management page-laporan">
+<body class="page-management page-laporan has-sr-sidebar">
 
   @include('components.sidebar-admin', ['active' => 'laporan', 'menungguCount' => $menungguCount])
 

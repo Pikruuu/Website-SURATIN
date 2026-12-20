@@ -8,6 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/lacak-surat.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}" />
     <style>
       .tl-step { display: flex; gap: 12px; position: relative; padding-bottom: 16px; }
       .tl-step:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: #e2e8f0; }
@@ -18,7 +19,9 @@
       .tl-step.rejected .tl-icon { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
     </style>
   </head>
-  <body>
+  <body class="has-sr-sidebar page-warga-sub">
+    @include('components.sidebar', ['active' => 'warga-lacak'])
+    <div class="sr-layout-main">
     <header class="topbar">
       <div class="brand">
         <div class="breadcrumb">SURATIN / Lacak Surat</div>
@@ -190,6 +193,7 @@
       <span>SURATIN · {{ config('suratin.kelurahan') }}</span>
       <span>Terhubung ke basis data Laravel</span>
     </footer>
+    </div>
 
     <!-- Modal Timeline -->
     <div class="modal fade" id="trackModal" tabindex="-1" aria-hidden="true">

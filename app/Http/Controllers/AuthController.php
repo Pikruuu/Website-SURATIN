@@ -62,8 +62,8 @@ class AuthController extends Controller
             'nik' => ['required', 'digits:16'],
         ]);
 
-        $allowed = array_keys(config('suratin.demo_accounts', []));
-        abort_unless(in_array($validated['nik'], $allowed, true), 403, 'Akun demo tidak diizinkan.');
+        $allowed = array_map('strval', array_keys(config('suratin.demo_accounts', [])));
+        abort_unless(in_array((string) $validated['nik'], $allowed, true), 403, 'Akun demo tidak diizinkan.');
 
         $user = User::where('nik', $validated['nik'])->first();
         if (! $user) {

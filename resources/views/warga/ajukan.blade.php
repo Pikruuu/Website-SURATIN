@@ -8,8 +8,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/ajukan-surat.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/unified-sidebar.css') }}" />
   </head>
-  <body>
+  <body class="has-sr-sidebar page-warga-sub">
+    @include('components.sidebar', ['active' => 'warga-ajukan'])
+    <div class="sr-layout-main">
     <header class="topbar">
       <div class="brand">
         <div class="breadcrumb">SURATIN / Ajukan Surat</div>
@@ -195,6 +198,7 @@
       <span>SURATIN · {{ config('suratin.kelurahan') }}</span>
       <span>Terhubung ke basis data Laravel</span>
     </footer>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
