@@ -1,132 +1,58 @@
-# SURATIN — Sistem Pengajuan dan Pelacakan Surat Kelurahan
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-![SURATIN](Preview/index.png)
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-**SURATIN** adalah tugas besar mata kuliah **Pemrograman Website** yang dikembangkan oleh **Kelompok 5**. Aplikasi ini merupakan sistem informasi pelayanan surat kelurahan yang mencakup proses pengajuan surat oleh warga, verifikasi dan persetujuan oleh petugas dan kepala desa, pelacakan status surat, hingga arsip dan laporan untuk kebutuhan administrasi kelurahan.
+## About Laravel
 
-## Informasi Tugas
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-| | |
-|---|---|
-| **Mata Kuliah** | Pemrograman Website |
-| **Dosen Pengampu** | Mastuty Ayu Ningtyas, S.Kom., M.MT |
-| **Institusi** | Prodi Teknologi Informasi, Fakultas Direktorat Kampus Surabaya, Universitas Telkom Surabaya |
-| **Tahun** | 2026 |
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-### Anggota Kelompok 5
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-| No. | Nama | NIM |
-|---|---|---:|
-| 1 | Muhammad Fikri Al Fathoni | 103092400074 |
-| 2 | Laura Djasmine Putri Tandiawan | 103092400077 |
-| 3 | Hans Harold Barus | 103092400082 |
-| 4 | Floren Fransiska | 103092400086 |
-| 5 | I Gede Arya Lanang Yudarma | 103092430001 |
+## Learning Laravel
 
-## Fitur Utama
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-Sistem mencakup proses utama pelayanan surat di kelurahan:
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-1. **Pengajuan Surat** — warga mengisi form dan mengunggah dokumen pendukung untuk membuat surat.
-2. **Verifikasi & Persetujuan Surat** — petugas melakukan pengecekan dan menentukan status pengajuan.
-3. **Pelacakan Status Surat** — warga dapat memantau perkembangan surat yang diajukan.
-4. **Arsip & Laporan Surat** — surat yang sudah selesai tersimpan di arsip dan dapat dibuat laporannya.
-5. **Manajemen Pengguna** — manajemen akun untuk admin, petugas, dan warga demi keamanan akses.
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-## Role Pengguna
+## Agentic Development
 
-| Role | Deskripsi | Halaman |
-|---|---|---|
-| **Warga** | Mengajukan surat dan memantau statusnya | Dashboard warga, ajukan surat, lacak surat |
-| **Petugas Kelurahan** | Memeriksa kelengkapan surat dan menerima persetujuan dari kepala desa | Dashboard petugas, verifikasi surat, arsip surat |
-| **Admin Sistem** | Mengelola data pengguna, arsip, dan laporan surat | Dashboard admin, manajemen pengguna, laporan surat |
-| **Kepala Desa** | Menyetujui/menolak pengajuan, menandatangani surat, dan melihat dashboard petugas | Approval surat, tinjau approval |
-
-## Halaman & Preview
-
-| Halaman | Preview |
-|---|---|
-| Landing Page | ![Index](Preview/index.png) |
-| Register | ![Register](Preview/register.png) |
-| Dashboard Warga | ![Dashboard Warga](Preview/dashboard-warga.png) |
-| Ajukan Surat | ![Ajukan Surat](Preview/ajukan-surat.png) |
-| Lacak Surat | ![Lacak Surat](Preview/lacak-surat.png) |
-| Dashboard Petugas | ![Dashboard Petugas](Preview/dashboard-petugas.png) |
-| Verifikasi Antrean | ![Verifikasi Antrean](Preview/verifikasi-antrean.png) |
-| Verifikasi Detail | ![Verifikasi Detail](Preview/verifikasi-detail.png) |
-| Verifikasi Detail Disetujui | ![Verifikasi Detail Disetujui](Preview/verifikasi-detail-disetujui.png) |
-| Approval Surat (Kepala Desa) | ![Approval Surat](Preview/approval-surat.png) |
-| Tinjau Approval | ![Tinjau Approval](Preview/tinjau-approval.png) |
-| Arsip Surat | ![Arsip Surat](Preview/arsip-surat.png) |
-| Dashboard Admin | ![Dashboard Admin](Preview/dashboard-admin.png) |
-| Manajemen Pengguna | ![Manajemen Pengguna](Preview/manajemen-pengguna.png) |
-| Laporan Surat | ![Laporan Surat](Preview/laporan-surat.png) |
-
-## Struktur Proyek
-
-```
-suratin/
-├── index.html              # Landing page
-├── pages/                  # Halaman-halaman aplikasi
-│   ├── register.html
-│   ├── dashboard-warga.html
-│   ├── ajukan-surat.html
-│   ├── lacak-surat.html
-│   ├── dashboard-petugas.html
-│   ├── verifikasi-antrean.html
-│   ├── verifikasi-detail.html
-│   ├── verifikasi-detail-disetujui.html
-│   ├── approval-surat.html
-│   ├── tinjau-approval.html
-│   ├── arsip-surat.html
-│   ├── dashboard-admin.html
-│   ├── manajemen-pengguna.html
-│   └── laporan-surat.html
-├── components/             # Komponen yang dipakai bersama (sidebar)
-├── assets/
-│   ├── css/                # Stylesheet per halaman + global
-│   └── js/                 # Logika frontend per halaman
-└── Preview/                # Screenshot halaman
-```
-
-## Teknologi
-
-- **HTML5** — struktur halaman
-- **CSS3** — styling (custom, per halaman + stylesheet global)
-- **JavaScript (Vanilla)** — interaktivitas, filter/sort, dan penyimpanan data lokal (localStorage) untuk mode demo
-- **Bootstrap 5.3 & Bootstrap Icons** — via CDN
-- **Google Fonts** — Plus Jakarta Sans, Inter, JetBrains Mono
-
-## Cara Menjalankan
-
-Cukup buka `index.html` di browser, atau jalankan server lokal sederhana:
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
-python -m http.server 8000
-# atau
-npx serve .
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-Lalu akses `http://localhost:8000`.
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-> Aplikasi berjalan dalam **mode demo** — data tersimpan lokal di perangkat (localStorage).
+## Contributing
 
-## Pembagian Tugas
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-| Bagian Tugas | Penanggung Jawab |
-|---|---|
-| Login dan Registrasi serta Dashboard Warga | I Gede Arya Lanang |
-| Form Pengajuan Surat & Pelacakan Status Surat | Floren Fransiska |
-| Dashboard Petugas & Halaman Verifikasi Surat | M. Fikri Al Fathoni |
-| Halaman Arsip Surat & Dashboard Admin | Hans Harold Barus |
-| Manajemen Pengguna & Laporan Surat | Laura Djasmine Putri Tandiawan |
-| UI untuk Kepala Desa | Dikerjakan bersama |
+## Code of Conduct
 
-## Tambahan dari Masukan Dosen
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-- Menambahkan role **kepala desa** untuk verifikasi dan approve pengajuan.
-- Petugas menerima surat persetujuan dari kepala desa.
-- Arsip mendukung aksi **preview**, serta penghapusan surat yang sudah melewati masa retensi (10 tahun).
-- Kepala desa memiliki akses untuk melihat dashboard petugas.
-"# Website-SURATIN--Sistem-Urusan-Administrasi-Terintegrasi-" 
-"# Website-SURATIN" 
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
