@@ -84,7 +84,19 @@ class SuratinWorkflowTest extends TestCase
         $admin = User::where('nik', '3201010101010004')->firstOrFail();
 
         $this->actingAs($warga)->get(route('warga.dashboard'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
-        $this->actingAs($warga)->get(route('warga.ajukan'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
+        $this->actingAs($warga)->get(route('warga.ajukan'))
+            ->assertOk()
+            ->assertSee('id="srSidebar"', false)
+            ->assertSee('unified-sidebar.css', false)
+            ->assertSee('Pembuatan KTP')
+            ->assertSee('Pembaruan KTP')
+            ->assertSee('Pembuatan KK')
+            ->assertSee('Pembaruan KK')
+            ->assertSee('Pembuatan Akta')
+            ->assertDontSee('Surat Keterangan Domisili')
+            ->assertDontSee('Surat Keterangan Usaha')
+            ->assertDontSee('Surat Keterangan Pindah')
+            ->assertDontSee('Surat Keterangan Tidak Mampu');
         $this->actingAs($warga)->get(route('warga.lacak'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
         $this->actingAs($warga)->get(route('profil.index'))->assertOk()->assertSee('id="srSidebar"', false)->assertSee('unified-sidebar.css', false);
         $this->actingAs($warga)->get(route('admin.dashboard'))->assertRedirect(route('warga.dashboard'));

@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -71,7 +72,7 @@ class WargaController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'jenis_surat_id' => ['required', 'exists:jenis_surat,id'],
+            'jenis_surat_id' => ['required', Rule::exists('jenis_surat', 'id')->where('is_active', true)],
             'nama_pemohon' => ['required', 'string', 'min:3', 'max:255'],
             'nik_pemohon' => ['required', 'digits:16'],
             'alamat_pemohon' => ['required', 'string', 'min:5', 'max:500'],
@@ -95,7 +96,7 @@ class WargaController extends Controller
         ]);
 
         $user = $request->user();
-        $jenisSurat = JenisSurat::findOrFail($validated['jenis_surat_id']);
+        $jenisSurat = JenisSurat::where('is_active', true)->findOrFail($validated['jenis_surat_id']);
 
         $pengajuan = DB::transaction(function () use ($request, $validated, $user, $jenisSurat) {
             $kode = PengajuanSurat::generateKode();

@@ -58,93 +58,58 @@ class DatabaseSeeder extends Seeder
         $jenisData = [
             [
                 'kode' => 'KTP_BARU',
-                'nama' => 'Surat Pengajuan KTP',
-                'judul_dokumen' => 'SURAT PENGANTAR PENGAJUAN KTP',
+                'nama' => 'Pembuatan KTP',
+                'judul_dokumen' => 'SURAT PENGANTAR PEMBUATAN KTP',
                 'deskripsi' => 'Pengantar pembuatan baru Kartu Tanda Penduduk (KTP) elektronik.',
-                'persyaratan' => "Persyaratan Pengajuan KTP:\n- Fotokopi Kartu Keluarga (KK).\n- Fotokopi akta kelahiran atau ijazah (jika diperlukan).\n- Surat pengantar RT/RW jika dipersyaratkan.\n- Dokumen pendukung identitas lainnya.",
+                'persyaratan' => "Persyaratan Pembuatan KTP:\n- Fotokopi Kartu Keluarga (KK).\n- Fotokopi akta kelahiran atau ijazah (jika diperlukan).\n- Surat pengantar RT/RW jika dipersyaratkan.\n- Dokumen pendukung identitas lainnya.",
                 'ikon' => 'bi-person-vcard',
                 'warna' => 'blue',
                 'prefix_nomor' => '474.1',
+                'is_active' => true,
             ],
             [
                 'kode' => 'KTP_UBAH',
-                'nama' => 'Surat Pembaruan KTP',
+                'nama' => 'Pembaruan KTP',
                 'judul_dokumen' => 'SURAT PENGANTAR PEMBARUAN KTP',
                 'deskripsi' => 'Pengantar pembaruan data atau cetak ulang KTP elektronik.',
                 'persyaratan' => "Persyaratan Pembaruan KTP:\n- Fotokopi Kartu Keluarga (KK).\n- KTP lama jika masih tersedia.\n- Surat keterangan kehilangan dari kepolisian jika KTP hilang.\n- Dokumen pendukung perubahan data identitas.",
                 'ikon' => 'bi-arrow-clockwise',
                 'warna' => 'orange',
                 'prefix_nomor' => '474.1',
+                'is_active' => true,
             ],
             [
                 'kode' => 'KK_BARU',
-                'nama' => 'Surat Pengajuan KK',
-                'judul_dokumen' => 'SURAT PENGANTAR PENGAJUAN KK',
+                'nama' => 'Pembuatan KK',
+                'judul_dokumen' => 'SURAT PENGANTAR PEMBUATAN KK',
                 'deskripsi' => 'Layanan pembuatan baru Kartu Keluarga (KK).',
-                'persyaratan' => "Persyaratan Pengajuan KK:\n- Fotokopi KTP kepala keluarga dan anggota keluarga.\n- Buku nikah atau akta perkawinan jika sudah menikah.\n- Akta kelahiran anggota keluarga.\n- Surat pengantar RT/RW jika dipersyaratkan.",
+                'persyaratan' => "Persyaratan Pembuatan KK:\n- Fotokopi KTP kepala keluarga dan anggota keluarga.\n- Buku nikah atau akta perkawinan jika sudah menikah.\n- Akta kelahiran anggota keluarga.\n- Surat pengantar RT/RW jika dipersyaratkan.",
                 'ikon' => 'bi-people',
                 'warna' => 'green',
                 'prefix_nomor' => '474.2',
+                'is_active' => true,
             ],
             [
                 'kode' => 'KK_UBAH',
-                'nama' => 'Surat Pembaruan KK',
+                'nama' => 'Pembaruan KK',
                 'judul_dokumen' => 'SURAT PENGANTAR PEMBARUAN KK',
                 'deskripsi' => 'Layanan pembaruan data anggota pada Kartu Keluarga.',
                 'persyaratan' => "Persyaratan Pembaruan KK:\n- Fotokopi KK lama.\n- Fotokopi KTP kepala keluarga.\n- Dokumen pendukung perubahan data (akta kelahiran, perkawinan, atau surat keterangan lainnya).",
                 'ikon' => 'bi-arrow-repeat',
                 'warna' => 'teal',
                 'prefix_nomor' => '474.2',
+                'is_active' => true,
             ],
             [
                 'kode' => 'AKTA',
-                'nama' => 'Surat Pengajuan Akta',
-                'judul_dokumen' => 'SURAT PENGANTAR PENGAJUAN AKTA',
-                'deskripsi' => 'Pengantar pembuatan Akta Kelahiran di Dukcapil.',
-                'persyaratan' => "Persyaratan Pengajuan Akta Kelahiran:\n- Surat keterangan kelahiran dari rumah sakit, bidan, atau fasilitas kesehatan.\n- Fotokopi Kartu Keluarga (KK).\n- Fotokopi KTP orang tua.\n- Buku nikah atau akta perkawinan orang tua.",
+                'nama' => 'Pembuatan Akta',
+                'judul_dokumen' => 'SURAT PENGANTAR PEMBUATAN AKTA',
+                'deskripsi' => 'Pengantar pembuatan Akta Kelahiran/Kematian di Dukcapil.',
+                'persyaratan' => "Persyaratan Pembuatan Akta:\n- Surat keterangan kelahiran/kematian dari rumah sakit, bidan, atau fasilitas kesehatan.\n- Fotokopi Kartu Keluarga (KK).\n- Fotokopi KTP orang tua / pelapor.\n- Buku nikah atau akta perkawinan (jika diperlukan).",
                 'ikon' => 'bi-file-earmark-text',
                 'warna' => 'purple',
                 'prefix_nomor' => '474.3',
-            ],
-            [
-                'kode' => 'DOMISILI',
-                'nama' => 'Surat Keterangan Domisili',
-                'judul_dokumen' => 'SURAT KETERANGAN DOMISILI',
-                'deskripsi' => 'Menerangkan tempat tinggal warga secara resmi.',
-                'persyaratan' => "Persyaratan Surat Keterangan Domisili:\n- Fotokopi KTP pemohon.\n- Fotokopi Kartu Keluarga (KK).\n- Surat pengantar RT/RW setempat.\n- Bukti domisili/kontrak rumah bila bukan pemilik.",
-                'ikon' => 'bi-house-door',
-                'warna' => 'green',
-                'prefix_nomor' => '470',
-            ],
-            [
-                'kode' => 'USAHA',
-                'nama' => 'Surat Keterangan Usaha',
-                'judul_dokumen' => 'SURAT KETERANGAN USAHA',
-                'deskripsi' => 'Keterangan resmi kepemilikan dan legalitas usaha.',
-                'persyaratan' => "Persyaratan Surat Keterangan Usaha:\n- Fotokopi KTP dan KK pemohon.\n- Surat pengantar RT/RW.\n- Foto lokasi atau bukti kegiatan usaha.\n- Alamat lengkap dan jenis usaha.",
-                'ikon' => 'bi-shop',
-                'warna' => 'teal',
-                'prefix_nomor' => '510',
-            ],
-            [
-                'kode' => 'PINDAH',
-                'nama' => 'Surat Keterangan Pindah',
-                'judul_dokumen' => 'SURAT KETERANGAN PINDAH',
-                'deskripsi' => 'Pengantar perpindahan domisili antar wilayah.',
-                'persyaratan' => "Persyaratan Surat Keterangan Pindah:\n- KTP dan KK asli/fotokopi.\n- Surat pengantar RT/RW.\n- Alamat lengkap tujuan pindah.\n- Alasan kepindahan.",
-                'ikon' => 'bi-geo-alt',
-                'warna' => 'blue',
-                'prefix_nomor' => '475',
-            ],
-            [
-                'kode' => 'SKTM',
-                'nama' => 'Surat Keterangan Tidak Mampu',
-                'judul_dokumen' => 'SURAT KETERANGAN TIDAK MAMPU',
-                'deskripsi' => 'Keterangan ekonomi untuk bantuan sosial atau pendidikan.',
-                'persyaratan' => "Persyaratan SKTM:\n- Fotokopi KTP dan KK.\n- Surat pengantar RT/RW yang diketahui RW.\n- Surat pernyataan tidak mampu.\n- Dokumen keperluan (sekolah/rumah sakit/bantuan).",
-                'ikon' => 'bi-heart',
-                'warna' => 'orange',
-                'prefix_nomor' => '460',
+                'is_active' => true,
             ],
         ];
 
@@ -153,6 +118,9 @@ class DatabaseSeeder extends Seeder
             $jenis = JenisSurat::updateOrCreate(['kode' => $item['kode']], $item);
             $jenisMap[$item['kode']] = $jenis;
         }
+
+        // Nonaktifkan jenis surat lain jika pernah ada di database sebelumnya
+        JenisSurat::whereNotIn('kode', array_keys($jenisMap))->update(['is_active' => false]);
 
         // Generate reusable sample PDF/text attachment file on local disk so preview works immediately
         Storage::disk('local')->makeDirectory('lampiran/seed');
@@ -171,33 +139,33 @@ class DatabaseSeeder extends Seeder
 
         $submissions = [
             // 4 Menunggu Verifikasi
-            ['SRT-2026-0020', $nur, 'SKTM', '2026-11-03 09:15:00', 'menunggu', 'Pengajuan Beasiswa Pendidikan', null, null, null, null],
-            ['SRT-2026-0004', $dewi, 'DOMISILI', '2026-11-02 10:20:00', 'menunggu', 'Persyaratan Melamar Pekerjaan', null, null, null, null],
-            ['SRT-2026-0003', $budi, 'PINDAH', '2026-11-01 10:43:00', 'menunggu', 'Kepindahan Domisili ke Kota Bandung', null, null, null, null],
-            ['SRT-2026-0005', $agus, 'SKTM', '2026-10-31 13:10:00', 'menunggu', 'Keringanan Biaya Kesehatan', null, null, null, null],
+            ['SRT-2026-0020', $nur, 'KK_BARU', '2026-11-03 09:15:00', 'menunggu', 'Pembuatan Kartu Keluarga Baru', null, null, null, null],
+            ['SRT-2026-0004', $dewi, 'KTP_BARU', '2026-11-02 10:20:00', 'menunggu', 'Perekaman KTP Elektronik Baru', null, null, null, null],
+            ['SRT-2026-0003', $budi, 'AKTA', '2026-11-01 10:43:00', 'menunggu', 'Pembuatan Akta Kelahiran Anak', null, null, null, null],
+            ['SRT-2026-0005', $agus, 'KK_BARU', '2026-10-31 13:10:00', 'menunggu', 'Pemisahan Kartu Keluarga Baru', null, null, null, null],
 
             // 3 Diteruskan ke Kades
             ['SRT-2026-0006', $nur, 'KTP_BARU', '2026-10-29 09:00:00', 'diteruskan', 'Pembuatan KTP baru', 'Berkas telah diperiksa dan dinyatakan lengkap.', null, null, null],
-            ['SRT-2026-0007', $dewi, 'USAHA', '2026-10-27 11:30:00', 'diteruskan', 'Legalitas Usaha Kuliner Rumahan', 'Data KTP, KK, dan surat pengantar RT/RW sesuai.', null, null, null],
-            ['SRT-2026-0008', $agus, 'DOMISILI', '2026-10-22 14:00:00', 'diteruskan', 'Administrasi Pembukaan Rekening', 'Seluruh dokumen terbaca jelas dan valid.', null, null, null],
+            ['SRT-2026-0007', $dewi, 'KK_UBAH', '2026-10-27 11:30:00', 'diteruskan', 'Pembaruan data anggota keluarga', 'Data KTP, KK lama, dan surat pengantar RT/RW sesuai.', null, null, null],
+            ['SRT-2026-0008', $agus, 'KTP_UBAH', '2026-10-22 14:00:00', 'diteruskan', 'Perubahan alamat pada KTP elektronik', 'Seluruh dokumen terbaca jelas dan valid.', null, null, null],
 
             // 2 Disetujui Kades (siap terbit oleh Petugas)
-            ['SRT-2026-0009', $nur, 'PINDAH', '2026-10-25 08:55:00', 'disetujui', 'Administrasi Kependudukan', 'Dokumen lengkap dan valid.', 'Disetujui untuk diterbitkan oleh petugas kelurahan.', null, null],
+            ['SRT-2026-0009', $nur, 'AKTA', '2026-10-25 08:55:00', 'disetujui', 'Pembuatan Akta Kelahiran', 'Dokumen lengkap dan valid.', 'Disetujui untuk diterbitkan oleh petugas kelurahan.', null, null],
             ['SRT-2026-0010', $budi, 'KTP_UBAH', '2026-10-19 09:40:00', 'disetujui', 'Pembaruan Alamat KTP Elektronik', 'Lampiran KK lama dan KTP lama sesuai.', 'Silakan diterbitkan.', null, null],
 
             // 8 Surat Selesai (terarsip dengan nomor surat)
-            ['SRT-2026-0018', $dewi, 'DOMISILI', '2026-10-04 08:30:00', 'selesai', 'Keperluan Administrasi Bank', 'Lengkap.', 'Disetujui.', null, '470/007/KEL-SKM/X/2026'],
+            ['SRT-2026-0018', $dewi, 'KK_BARU', '2026-10-04 08:30:00', 'selesai', 'Pembuatan KK Setelah Menikah', 'Lengkap.', 'Disetujui.', null, '474.2/007/KEL-SKM/X/2026'],
             ['SRT-2026-0019', $agus, 'KTP_BARU', '2026-09-21 09:15:00', 'selesai', 'Perekaman KTP-el', 'Lengkap.', 'Disetujui.', null, '474.1/008/KEL-SKM/IX/2026'],
-            ['SRT-2026-0002', $budi, 'USAHA', '2026-09-04 10:00:00', 'selesai', 'Pengajuan KUR Mikro', 'Lengkap.', 'Disetujui.', null, '510/006/KEL-SKM/IX/2026'],
-            ['SRT-2026-0013', $nur, 'DOMISILI', '2026-08-27 11:10:00', 'selesai', 'Administrasi Sekolah Anak', 'Lengkap.', 'Disetujui.', null, '470/005/KEL-SKM/VIII/2026'],
+            ['SRT-2026-0002', $budi, 'AKTA', '2026-09-04 10:00:00', 'selesai', 'Pembuatan Akta Kelahiran', 'Lengkap.', 'Disetujui.', null, '474.3/006/KEL-SKM/IX/2026'],
+            ['SRT-2026-0013', $nur, 'KK_BARU', '2026-08-27 11:10:00', 'selesai', 'Pembuatan KK Keluarga Baru', 'Lengkap.', 'Disetujui.', null, '474.2/005/KEL-SKM/VIII/2026'],
             ['SRT-2026-0014', $dewi, 'KK_UBAH', '2026-08-12 08:45:00', 'selesai', 'Penambahan Anggota Keluarga', 'Lengkap.', 'Disetujui.', null, '474.2/004/KEL-SKM/VIII/2026'],
-            ['SRT-2026-0001', $budi, 'DOMISILI', '2026-07-26 09:20:00', 'selesai', 'Persyaratan Kontrak Kerja', 'Lengkap.', 'Disetujui.', null, '470/003/KEL-SKM/VII/2026'],
-            ['SRT-2026-0015', $agus, 'PINDAH', '2026-07-08 13:00:00', 'selesai', 'Pindah Antar Kecamatan', 'Lengkap.', 'Disetujui.', null, '475/002/KEL-SKM/VII/2026'],
-            ['SRT-2026-0016', $nur, 'USAHA', '2026-06-08 10:30:00', 'selesai', 'Izin Usaha Toko Kelontong', 'Lengkap.', 'Disetujui.', null, '510/001/KEL-SKM/VI/2026'],
+            ['SRT-2026-0001', $budi, 'AKTA', '2026-07-26 09:20:00', 'selesai', 'Pembuatan Akta Kelahiran', 'Lengkap.', 'Disetujui.', null, '474.3/003/KEL-SKM/VII/2026'],
+            ['SRT-2026-0015', $agus, 'KTP_UBAH', '2026-07-08 13:00:00', 'selesai', 'Cetak Ulang KTP Rusak', 'Lengkap.', 'Disetujui.', null, '474.1/002/KEL-SKM/VII/2026'],
+            ['SRT-2026-0016', $nur, 'KTP_BARU', '2026-06-08 10:30:00', 'selesai', 'Pembuatan KTP Usia 17 Tahun', 'Lengkap.', 'Disetujui.', null, '474.1/001/KEL-SKM/VI/2026'],
 
             // 3 Ditolak / Revisi
-            ['SRT-2026-0011', $dewi, 'SKTM', '2026-10-09 09:00:00', 'ditolak', 'Bantuan Pendidikan', 'Surat pengantar RT/RW belum ditandatangani.', null, 'Mohon unggah ulang surat pengantar RT/RW yang sudah ditandatangani dan distempel.', null],
-            ['SRT-2026-0012', $agus, 'USAHA', '2026-09-24 14:20:00', 'ditolak', 'Legalitas Usaha', 'Foto lokasi usaha tidak jelas.', null, 'Lampiran foto bukti usaha buram dan terpotong. Silakan ajukan ulang dengan berkas lebih jelas.', null],
+            ['SRT-2026-0011', $dewi, 'AKTA', '2026-10-09 09:00:00', 'ditolak', 'Pembuatan Akta Kelahiran', 'Surat keterangan kelahiran belum dilampirkan.', null, 'Mohon unggah ulang surat keterangan lahir dari rumah sakit/bidan.', null],
+            ['SRT-2026-0012', $agus, 'KTP_UBAH', '2026-09-24 14:20:00', 'ditolak', 'Pembaruan KTP Elektronik', 'Foto KTP lama tidak jelas.', null, 'Lampiran KTP lama buram dan terpotong. Silakan ajukan ulang dengan berkas lebih jelas.', null],
             ['SRT-2026-0017', $budi, 'KK_UBAH', '2026-05-27 11:00:00', 'ditolak', 'Pembaruan Data KK', null, null, 'Dokumen pendukung perubahan data (akta kelahiran/buku nikah) belum dilampirkan.', null],
         ];
 
@@ -291,8 +259,8 @@ class DatabaseSeeder extends Seeder
             ['kode_arsip' => 'SRT-2015-0001'],
             [
                 'pengajuan_surat_id' => null,
-                'nomor_surat' => '470/001/KEL-SKM/V/2015',
-                'jenis_surat' => 'Surat Keterangan Domisili',
+                'nomor_surat' => '474.1/001/KEL-SKM/V/2015',
+                'jenis_surat' => 'Pembuatan KTP',
                 'nama_pemohon' => 'Budi Santoso',
                 'nik_pemohon' => $budi->nik,
                 'diverifikasi_oleh' => $siti->name,
@@ -306,10 +274,10 @@ class DatabaseSeeder extends Seeder
 
         if (AktivitasLog::count() === 0) {
             $logs = [
-                [$nur, 'Mengajukan Surat Keterangan Tidak Mampu', 'SRT-2026-0020', 'pengajuan', '2026-11-03 09:15:00'],
-                [$dewi, 'Mengajukan Surat Keterangan Domisili', 'SRT-2026-0004', 'pengajuan', '2026-11-02 10:20:00'],
-                [$budi, 'Mengajukan Surat Keterangan Pindah', 'SRT-2026-0003', 'pengajuan', '2026-11-01 10:43:00'],
-                [$agus, 'Mengajukan Surat Keterangan Tidak Mampu', 'SRT-2026-0005', 'pengajuan', '2026-10-31 13:10:00'],
+                [$nur, 'Mengajukan Pembuatan KK', 'SRT-2026-0020', 'pengajuan', '2026-11-03 09:15:00'],
+                [$dewi, 'Mengajukan Pembuatan KTP', 'SRT-2026-0004', 'pengajuan', '2026-11-02 10:20:00'],
+                [$budi, 'Mengajukan Pembuatan Akta', 'SRT-2026-0003', 'pengajuan', '2026-11-01 10:43:00'],
+                [$agus, 'Mengajukan Pembuatan KK', 'SRT-2026-0005', 'pengajuan', '2026-10-31 13:10:00'],
                 [$siti, 'Memverifikasi berkas SRT-2026-0006 milik Nur Halimah', 'SRT-2026-0006', 'verifikasi', '2026-10-30 14:00:00'],
                 [$kades, 'Menyetujui SRT-2026-0009 milik Nur Halimah', 'SRT-2026-0009', 'approval', '2026-10-27 11:00:00'],
                 [$siti, 'Menerbitkan & mengarsipkan SRT-2026-0018 milik Dewi Lestari', 'SRT-2026-0018', 'terbit', '2026-10-07 15:20:00'],
